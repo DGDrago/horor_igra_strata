@@ -1,6 +1,6 @@
 # Amulet of the Dead Bride
 
-Izometrijska horor igra u HTML-u i JavaScriptu koju je napisao lokalni jezični model Strata 177B+vis. Junak Edmund u dvorcu od 40 soba skuplja šest dijelova amuleta, izbjegava zamke, vampire, duhove i zombije i na kraju budi uspavanu nevjestu.
+Izometrijska horor igra u HTML-u i JavaScriptu koju je napisao lokalni jezični model Strata 177B+vis. Junak Edmund u dvorcu od 40 soba skuplja osam dijelova amuleta, izbjegava zamke, vampire, duhove i zombije i na kraju budi uspavanu nevjestu.
 
 *An isometric horror game in HTML and JavaScript written by a local language model (Qwen3.8-Flash-Next 177B running in Strata). Run `pokreni_igru.bat` on Windows, or `python -m http.server 8000` in this folder and open http://localhost:8000/.*
 
