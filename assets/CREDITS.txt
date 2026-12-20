@@ -1,0 +1,8 @@
+Amulet of the Dead Bride - asset credits
+
+Graphics: Reiner "Tiles" Prokein - https://www.reinerstilesets.de (free for any use with credit; the vampiress, ghost and zombie are recoloured, floor and block tiles are built from his stone textures)
+Fonts: UnifrakturMaguntia by j. 'mach' wust and Peter Wiegel; IM FELL English by Igino Marini - SIL Open Font License 1.1 (fonts/OFL_*.txt)
+Sound effects: Kenney - 50 RPG Sound Effects (CC0); artisticdude - RPG Sound Pack (CC0); psychhead_ - Horror Hit Soundpack 1 (CC0)
+Sound effects: Little Robot Sound Factory - Horror Sound Effects Library (CC-BY 3.0) - www.littlerobotsoundfactory.com
+Music: ISAo - Beyond Redemption / Dark Solemn Choral with Organ (OGA-BY 3.0); CleytonKauffman - Kokopelli's Graveyard Theme (CC0); congusbongus - Cathedral in the forest (CC0); TinyWorlds - Horror Loop (CC0)
+Item icons, portcullis, title background and four sound effects (fire, stone slide, vampire hiss, bat squeak): made for this test, CC0

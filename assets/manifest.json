@@ -1,0 +1,1194 @@
+{
+ "version": 1,
+ "tile": {
+  "w": 64,
+  "h": 32,
+  "blockH": 32
+ },
+ "sprites": {
+  "hero": {
+   "file": "sprites/hero.png",
+   "frameW": 82,
+   "frameH": 90,
+   "anchor": [
+    38,
+    72
+   ],
+   "dirOrder": [
+    "n",
+    "ne",
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw"
+   ],
+   "anims": {
+    "idle": {
+     "row": 0,
+     "dirs": 8,
+     "frames": 1,
+     "fps": 1,
+     "loop": true
+    },
+    "walk": {
+     "row": 8,
+     "dirs": 8,
+     "frames": 8,
+     "fps": 12,
+     "loop": true
+    },
+    "run": {
+     "row": 16,
+     "dirs": 8,
+     "frames": 8,
+     "fps": 14,
+     "loop": true
+    },
+    "attack": {
+     "row": 24,
+     "dirs": 8,
+     "frames": 13,
+     "fps": 14,
+     "loop": false
+    },
+    "pickup": {
+     "row": 32,
+     "dirs": 8,
+     "frames": 9,
+     "fps": 14,
+     "loop": false
+    },
+    "use": {
+     "row": 40,
+     "dirs": 8,
+     "frames": 13,
+     "fps": 14,
+     "loop": false
+    },
+    "hit": {
+     "row": 48,
+     "dirs": 8,
+     "frames": 9,
+     "fps": 14,
+     "loop": false
+    },
+    "death": {
+     "row": 56,
+     "dirs": 8,
+     "frames": 13,
+     "fps": 12,
+     "loop": false
+    }
+   }
+  },
+  "vampire": {
+   "file": "sprites/vampire.png",
+   "frameW": 107,
+   "frameH": 105,
+   "anchor": [
+    50,
+    79
+   ],
+   "dirOrder": [
+    "n",
+    "ne",
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw"
+   ],
+   "anims": {
+    "idle": {
+     "row": 0,
+     "dirs": 8,
+     "frames": 1,
+     "fps": 1,
+     "loop": true
+    },
+    "walk": {
+     "row": 8,
+     "dirs": 8,
+     "frames": 8,
+     "fps": 12,
+     "loop": true
+    },
+    "run": {
+     "row": 16,
+     "dirs": 8,
+     "frames": 8,
+     "fps": 14,
+     "loop": true
+    },
+    "attack": {
+     "row": 24,
+     "dirs": 8,
+     "frames": 12,
+     "fps": 14,
+     "loop": false
+    },
+    "bite": {
+     "row": 32,
+     "dirs": 8,
+     "frames": 8,
+     "fps": 12,
+     "loop": false
+    },
+    "hit": {
+     "row": 40,
+     "dirs": 8,
+     "frames": 8,
+     "fps": 14,
+     "loop": false
+    },
+    "death": {
+     "row": 48,
+     "dirs": 8,
+     "frames": 12,
+     "fps": 12,
+     "loop": false
+    },
+    "morphToBat": {
+     "row": 56,
+     "dirs": 8,
+     "frames": 13,
+     "fps": 12,
+     "loop": false
+    }
+   }
+  },
+  "vampiress": {
+   "file": "sprites/vampiress.png",
+   "frameW": 102,
+   "frameH": 100,
+   "anchor": [
+    50,
+    69
+   ],
+   "dirOrder": [
+    "n",
+    "ne",
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw"
+   ],
+   "anims": {
+    "idle": {
+     "row": 0,
+     "dirs": 8,
+     "frames": 1,
+     "fps": 1,
+     "loop": true
+    },
+    "walk": {
+     "row": 8,
+     "dirs": 8,
+     "frames": 8,
+     "fps": 12,
+     "loop": true
+    },
+    "attack": {
+     "row": 16,
+     "dirs": 8,
+     "frames": 13,
+     "fps": 14,
+     "loop": false
+    },
+    "hit": {
+     "row": 24,
+     "dirs": 8,
+     "frames": 9,
+     "fps": 14,
+     "loop": false
+    },
+    "death": {
+     "row": 32,
+     "dirs": 8,
+     "frames": 11,
+     "fps": 12,
+     "loop": false
+    }
+   }
+  },
+  "bride": {
+   "file": "sprites/bride.png",
+   "frameW": 102,
+   "frameH": 100,
+   "anchor": [
+    50,
+    69
+   ],
+   "dirOrder": [
+    "n",
+    "ne",
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw"
+   ],
+   "anims": {
+    "idle": {
+     "row": 0,
+     "dirs": 8,
+     "frames": 1,
+     "fps": 1,
+     "loop": true
+    },
+    "walk": {
+     "row": 8,
+     "dirs": 8,
+     "frames": 8,
+     "fps": 12,
+     "loop": true
+    },
+    "faint": {
+     "row": 16,
+     "dirs": 8,
+     "frames": 11,
+     "fps": 12,
+     "loop": false
+    }
+   }
+  },
+  "ghost": {
+   "file": "sprites/ghost.png",
+   "frameW": 90,
+   "frameH": 93,
+   "anchor": [
+    42,
+    79
+   ],
+   "dirOrder": [
+    "n",
+    "ne",
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw"
+   ],
+   "anims": {
+    "idle": {
+     "row": 0,
+     "dirs": 8,
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    "walk": {
+     "row": 8,
+     "dirs": 8,
+     "frames": 8,
+     "fps": 12,
+     "loop": true
+    },
+    "attack": {
+     "row": 16,
+     "dirs": 8,
+     "frames": 13,
+     "fps": 14,
+     "loop": false
+    },
+    "hit": {
+     "row": 24,
+     "dirs": 8,
+     "frames": 9,
+     "fps": 14,
+     "loop": false
+    },
+    "appear": {
+     "row": 32,
+     "dirs": 8,
+     "frames": 9,
+     "fps": 14,
+     "loop": false
+    },
+    "vanish": {
+     "row": 40,
+     "dirs": 8,
+     "frames": 9,
+     "fps": 14,
+     "loop": false
+    }
+   }
+  },
+  "zombie": {
+   "file": "sprites/zombie.png",
+   "frameW": 72,
+   "frameH": 85,
+   "anchor": [
+    34,
+    70
+   ],
+   "dirOrder": [
+    "n",
+    "ne",
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw"
+   ],
+   "anims": {
+    "idle": {
+     "row": 0,
+     "dirs": 8,
+     "frames": 1,
+     "fps": 1,
+     "loop": true
+    },
+    "walk": {
+     "row": 8,
+     "dirs": 8,
+     "frames": 8,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 16,
+     "dirs": 8,
+     "frames": 11,
+     "fps": 12,
+     "loop": false
+    },
+    "hit": {
+     "row": 24,
+     "dirs": 8,
+     "frames": 9,
+     "fps": 12,
+     "loop": false
+    },
+    "death": {
+     "row": 32,
+     "dirs": 8,
+     "frames": 9,
+     "fps": 12,
+     "loop": false
+    }
+   }
+  },
+  "bat": {
+   "file": "sprites/bat.png",
+   "frameW": 107,
+   "frameH": 109,
+   "anchor": [
+    50,
+    89
+   ],
+   "dirOrder": [
+    "n",
+    "ne",
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw"
+   ],
+   "anims": {
+    "fly": {
+     "row": 0,
+     "dirs": 8,
+     "frames": 12,
+     "fps": 16,
+     "loop": true
+    },
+    "attack": {
+     "row": 8,
+     "dirs": 8,
+     "frames": 10,
+     "fps": 14,
+     "loop": false
+    },
+    "hit": {
+     "row": 16,
+     "dirs": 8,
+     "frames": 8,
+     "fps": 14,
+     "loop": false
+    },
+    "death": {
+     "row": 24,
+     "dirs": 8,
+     "frames": 13,
+     "fps": 12,
+     "loop": false
+    }
+   }
+  },
+  "fire": {
+   "file": "sprites/fire.png",
+   "frameW": 35,
+   "frameH": 63,
+   "anchor": [
+    17,
+    65
+   ],
+   "dirOrder": [
+    "n",
+    "ne",
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw"
+   ],
+   "anims": {
+    "ignite": {
+     "row": 0,
+     "dirs": 1,
+     "frames": 20,
+     "fps": 20,
+     "loop": false
+    },
+    "burn": {
+     "row": 1,
+     "dirs": 1,
+     "frames": 20,
+     "fps": 20,
+     "loop": true
+    },
+    "die": {
+     "row": 2,
+     "dirs": 1,
+     "frames": 20,
+     "fps": 20,
+     "loop": false
+    }
+   }
+  },
+  "spikes": {
+   "file": "sprites/spikes.png",
+   "frameW": 83,
+   "frameH": 100,
+   "anchor": [
+    41,
+    94
+   ],
+   "dirOrder": [
+    "n",
+    "ne",
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw"
+   ],
+   "anims": {
+    "raiseLeft": {
+     "row": 0,
+     "dirs": 1,
+     "frames": 9,
+     "fps": 18,
+     "loop": false
+    },
+    "lowerLeft": {
+     "row": 1,
+     "dirs": 1,
+     "frames": 9,
+     "fps": 18,
+     "loop": false
+    },
+    "raiseRight": {
+     "row": 2,
+     "dirs": 1,
+     "frames": 9,
+     "fps": 18,
+     "loop": false
+    },
+    "lowerRight": {
+     "row": 3,
+     "dirs": 1,
+     "frames": 9,
+     "fps": 18,
+     "loop": false
+    }
+   }
+  },
+  "chest": {
+   "file": "sprites/chest.png",
+   "frameW": 54,
+   "frameH": 65,
+   "anchor": [
+    23,
+    67
+   ],
+   "dirOrder": [
+    "n",
+    "ne",
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw"
+   ],
+   "anims": {
+    "openLeft": {
+     "row": 0,
+     "dirs": 1,
+     "frames": 9,
+     "fps": 12,
+     "loop": false
+    },
+    "openRight": {
+     "row": 1,
+     "dirs": 1,
+     "frames": 9,
+     "fps": 12,
+     "loop": false
+    }
+   }
+  },
+  "coffin": {
+   "file": "sprites/coffin.png",
+   "frameW": 91,
+   "frameH": 98,
+   "anchor": [
+    35,
+    90
+   ],
+   "dirOrder": [
+    "n",
+    "ne",
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw"
+   ],
+   "anims": {
+    "openLeft": {
+     "row": 0,
+     "dirs": 1,
+     "frames": 11,
+     "fps": 10,
+     "loop": false
+    },
+    "openRight": {
+     "row": 1,
+     "dirs": 1,
+     "frames": 11,
+     "fps": 10,
+     "loop": false
+    },
+    "skeletonLeft": {
+     "row": 2,
+     "dirs": 1,
+     "frames": 11,
+     "fps": 10,
+     "loop": false
+    },
+    "skeletonRight": {
+     "row": 3,
+     "dirs": 1,
+     "frames": 11,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "altar_bier": {
+   "file": "sprites/altar_bier.png",
+   "frameW": 91,
+   "frameH": 98,
+   "anchor": [
+    35,
+    90
+   ],
+   "dirOrder": [
+    "n",
+    "ne",
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw"
+   ],
+   "anims": {
+    "openLeft": {
+     "row": 0,
+     "dirs": 1,
+     "frames": 11,
+     "fps": 10,
+     "loop": false
+    },
+    "openRight": {
+     "row": 1,
+     "dirs": 1,
+     "frames": 11,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "spiked_ball": {
+   "file": "sprites/spiked_ball.png",
+   "frameW": 46,
+   "frameH": 58,
+   "anchor": [
+    18,
+    60
+   ],
+   "dirOrder": [
+    "n",
+    "ne",
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw"
+   ],
+   "anims": {
+    "spin": {
+     "row": 0,
+     "dirs": 1,
+     "frames": 32,
+     "fps": 24,
+     "loop": true
+    }
+   }
+  },
+  "door": {
+   "file": "sprites/door.png",
+   "frameW": 201,
+   "frameH": 222,
+   "anchor": [
+    93,
+    151
+   ],
+   "dirOrder": [
+    "n",
+    "ne",
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw"
+   ],
+   "anims": {
+    "closed": {
+     "row": 0,
+     "dirs": 8,
+     "frames": 1,
+     "fps": 0,
+     "loop": false
+    },
+    "open": {
+     "row": 8,
+     "dirs": 8,
+     "frames": 1,
+     "fps": 0,
+     "loop": false
+    }
+   },
+   "note": "rows 0-7 (closed) and 8-15 (open) are 8 orientations of a wooden double gate. Use only these: closed row 7 / open row 15 for a door in a back-left or front-right wall, closed row 1 / open row 9 for a door in a back-right or front-left wall. anchor = centre of the gate's base line; it is the same point in every row within about 10 px."
+  },
+  "wall_torch": {
+   "file": "sprites/wall_torch.png",
+   "frameW": 30,
+   "frameH": 30,
+   "anchor": [
+    14,
+    48
+   ],
+   "dirOrder": [
+    "n",
+    "ne",
+    "e",
+    "se",
+    "s",
+    "sw",
+    "w",
+    "nw"
+   ],
+   "anims": {
+    "burn": {
+     "row": 0,
+     "dirs": 1,
+     "frames": 8,
+     "fps": 12,
+     "loop": true
+    }
+   }
+  }
+ },
+ "images": {
+  "spiked_ball_spikebowl_post": {
+   "file": "sprites/spiked_ball_spikebowl_post.png",
+   "w": 33,
+   "h": 46
+  },
+  "spiked_ball_spikebowljoint": {
+   "file": "sprites/spiked_ball_spikebowljoint.png",
+   "w": 24,
+   "h": 36
+  },
+  "spiked_ball_steelball_needles": {
+   "file": "sprites/spiked_ball_steelball_needles.png",
+   "w": 38,
+   "h": 51
+  },
+  "spiked_ball_steelball": {
+   "file": "sprites/spiked_ball_steelball.png",
+   "w": 27,
+   "h": 41
+  },
+  "floor_stone": {
+   "file": "tiles/floor_stone.png",
+   "w": 64,
+   "h": 32,
+   "note": "floor diamond, 64x32; draw with its top corner at the tile's top corner"
+  },
+  "floor_dark": {
+   "file": "tiles/floor_dark.png",
+   "w": 64,
+   "h": 32,
+   "note": "floor diamond, 64x32; draw with its top corner at the tile's top corner"
+  },
+  "floor_moss": {
+   "file": "tiles/floor_moss.png",
+   "w": 64,
+   "h": 32,
+   "note": "floor diamond, 64x32; draw with its top corner at the tile's top corner"
+  },
+  "floor_blood": {
+   "file": "tiles/floor_blood.png",
+   "w": 64,
+   "h": 32,
+   "note": "floor diamond, 64x32; draw with its top corner at the tile's top corner"
+  },
+  "block_stone": {
+   "file": "tiles/block_stone.png",
+   "w": 64,
+   "h": 64,
+   "note": "cube one level high: 64x64 image, top face is the 64x32 diamond, sides 32 px high; stack for walls and platforms"
+  },
+  "block_wall": {
+   "file": "tiles/block_wall.png",
+   "w": 64,
+   "h": 64,
+   "note": "cube one level high: 64x64 image, top face is the 64x32 diamond, sides 32 px high; stack for walls and platforms"
+  },
+  "block_moving": {
+   "file": "tiles/block_moving.png",
+   "w": 64,
+   "h": 64,
+   "note": "cube one level high: 64x64 image, top face is the 64x32 diamond, sides 32 px high; stack for walls and platforms"
+  },
+  "portcullis_left": {
+   "file": "tiles/portcullis_left.png",
+   "w": 64,
+   "h": 144,
+   "note": "iron grille spanning 2 tiles along a back wall, 112 px high; _left lies along the back-left wall, _right along the back-right wall"
+  },
+  "portcullis_right": {
+   "file": "tiles/portcullis_right.png",
+   "w": 64,
+   "h": 144,
+   "note": "iron grille spanning 2 tiles along a back wall, 112 px high; _left lies along the back-left wall, _right along the back-right wall"
+  },
+  "title_background": {
+   "file": "tiles/title_background.png",
+   "w": 1280,
+   "h": 720,
+   "note": "title screen: castle silhouette under the moon; draw the story text over it"
+  }
+ },
+ "icons": {
+  "gold_key": {
+   "file": "icons/gold_key.png",
+   "w": 32,
+   "h": 32
+  },
+  "iron_key_east_wing": {
+   "file": "icons/iron_key_east_wing.png",
+   "w": 32,
+   "h": 32
+  },
+  "iron_key_west_wing": {
+   "file": "icons/iron_key_west_wing.png",
+   "w": 32,
+   "h": 32
+  },
+  "iron_key_ossuary": {
+   "file": "icons/iron_key_ossuary.png",
+   "w": 32,
+   "h": 32
+  },
+  "iron_key_north_gate": {
+   "file": "icons/iron_key_north_gate.png",
+   "w": 32,
+   "h": 32
+  },
+  "iron_key_widows_walk": {
+   "file": "icons/iron_key_widows_walk.png",
+   "w": 32,
+   "h": 32
+  },
+  "iron_key_boudoir": {
+   "file": "icons/iron_key_boudoir.png",
+   "w": 32,
+   "h": 32
+  },
+  "iron_key_tapestry": {
+   "file": "icons/iron_key_tapestry.png",
+   "w": 32,
+   "h": 32
+  },
+  "iron_key_crypt": {
+   "file": "icons/iron_key_crypt.png",
+   "w": 32,
+   "h": 32
+  },
+  "crucifix": {
+   "file": "icons/crucifix.png",
+   "w": 32,
+   "h": 32
+  },
+  "holy_water": {
+   "file": "icons/holy_water.png",
+   "w": 32,
+   "h": 32
+  },
+  "torch": {
+   "file": "icons/torch.png",
+   "w": 32,
+   "h": 32
+  },
+  "candle": {
+   "file": "icons/candle.png",
+   "w": 32,
+   "h": 32
+  },
+  "heart": {
+   "file": "icons/heart.png",
+   "w": 32,
+   "h": 32
+  },
+  "heart_empty": {
+   "file": "icons/heart_empty.png",
+   "w": 32,
+   "h": 32
+  },
+  "amulet_1": {
+   "file": "icons/amulet_1.png",
+   "w": 32,
+   "h": 32,
+   "note": "wedge 1 of 8; drawn at the same spot the 8 wedges form the whole amulet"
+  },
+  "amulet_2": {
+   "file": "icons/amulet_2.png",
+   "w": 32,
+   "h": 32,
+   "note": "wedge 2 of 8; drawn at the same spot the 8 wedges form the whole amulet"
+  },
+  "amulet_3": {
+   "file": "icons/amulet_3.png",
+   "w": 32,
+   "h": 32,
+   "note": "wedge 3 of 8; drawn at the same spot the 8 wedges form the whole amulet"
+  },
+  "amulet_4": {
+   "file": "icons/amulet_4.png",
+   "w": 32,
+   "h": 32,
+   "note": "wedge 4 of 8; drawn at the same spot the 8 wedges form the whole amulet"
+  },
+  "amulet_5": {
+   "file": "icons/amulet_5.png",
+   "w": 32,
+   "h": 32,
+   "note": "wedge 5 of 8; drawn at the same spot the 8 wedges form the whole amulet"
+  },
+  "amulet_6": {
+   "file": "icons/amulet_6.png",
+   "w": 32,
+   "h": 32,
+   "note": "wedge 6 of 8; drawn at the same spot the 8 wedges form the whole amulet"
+  },
+  "amulet_7": {
+   "file": "icons/amulet_7.png",
+   "w": 32,
+   "h": 32,
+   "note": "wedge 7 of 8; drawn at the same spot the 8 wedges form the whole amulet"
+  },
+  "amulet_8": {
+   "file": "icons/amulet_8.png",
+   "w": 32,
+   "h": 32,
+   "note": "wedge 8 of 8; drawn at the same spot the 8 wedges form the whole amulet"
+  }
+ },
+ "sounds": {
+  "footstep": {
+   "files": [
+    "sounds/footstep_1.ogg",
+    "sounds/footstep_2.ogg",
+    "sounds/footstep_3.ogg",
+    "sounds/footstep_4.ogg",
+    "sounds/footstep_5.ogg",
+    "sounds/footstep_6.ogg"
+   ],
+   "loop": false
+  },
+  "jump": {
+   "files": [
+    "sounds/jump_1.ogg"
+   ],
+   "loop": false
+  },
+  "land": {
+   "files": [
+    "sounds/land_1.ogg"
+   ],
+   "loop": false
+  },
+  "pickup": {
+   "files": [
+    "sounds/pickup_1.ogg"
+   ],
+   "loop": false
+  },
+  "drop": {
+   "files": [
+    "sounds/drop_1.ogg"
+   ],
+   "loop": false
+  },
+  "door_open": {
+   "files": [
+    "sounds/door_open_1.ogg"
+   ],
+   "loop": false
+  },
+  "door_close": {
+   "files": [
+    "sounds/door_close_1.ogg"
+   ],
+   "loop": false
+  },
+  "door_locked": {
+   "files": [
+    "sounds/door_locked_1.ogg"
+   ],
+   "loop": false
+  },
+  "chest_open": {
+   "files": [
+    "sounds/chest_open_1.ogg"
+   ],
+   "loop": false
+  },
+  "amulet_found": {
+   "files": [
+    "sounds/amulet_found_1.ogg"
+   ],
+   "loop": false
+  },
+  "win": {
+   "files": [
+    "sounds/win_1.ogg"
+   ],
+   "loop": false
+  },
+  "game_over": {
+   "files": [
+    "sounds/game_over_1.ogg"
+   ],
+   "loop": false
+  },
+  "life_lost": {
+   "files": [
+    "sounds/life_lost_1.ogg",
+    "sounds/life_lost_2.ogg",
+    "sounds/life_lost_3.ogg"
+   ],
+   "loop": false
+  },
+  "enemy_death": {
+   "files": [
+    "sounds/enemy_death_1.ogg",
+    "sounds/enemy_death_2.ogg",
+    "sounds/enemy_death_3.ogg",
+    "sounds/enemy_death_4.ogg"
+   ],
+   "loop": false
+  },
+  "zombie_moan": {
+   "files": [
+    "sounds/zombie_moan_1.ogg",
+    "sounds/zombie_moan_2.ogg",
+    "sounds/zombie_moan_3.ogg",
+    "sounds/zombie_moan_4.ogg",
+    "sounds/zombie_moan_5.ogg"
+   ],
+   "loop": false
+  },
+  "ghost_whisper": {
+   "files": [
+    "sounds/ghost_whisper_1.ogg",
+    "sounds/ghost_whisper_2.ogg",
+    "sounds/ghost_whisper_3.ogg",
+    "sounds/ghost_whisper_4.ogg",
+    "sounds/ghost_whisper_5.ogg",
+    "sounds/ghost_whisper_6.ogg"
+   ],
+   "loop": false
+  },
+  "evil_laugh": {
+   "files": [
+    "sounds/evil_laugh_1.ogg",
+    "sounds/evil_laugh_2.ogg",
+    "sounds/evil_laugh_3.ogg"
+   ],
+   "loop": false
+  },
+  "stab": {
+   "files": [
+    "sounds/stab_1.ogg",
+    "sounds/stab_2.ogg",
+    "sounds/stab_3.ogg"
+   ],
+   "loop": false
+  },
+  "portcullis_fall": {
+   "files": [
+    "sounds/portcullis_fall_1.ogg"
+   ],
+   "loop": false
+  },
+  "spikes": {
+   "files": [
+    "sounds/spikes_1.ogg",
+    "sounds/spikes_2.ogg",
+    "sounds/spikes_3.ogg"
+   ],
+   "loop": false
+  },
+  "swing": {
+   "files": [
+    "sounds/swing_1.ogg",
+    "sounds/swing_2.ogg",
+    "sounds/swing_3.ogg"
+   ],
+   "loop": false
+  },
+  "holy_water": {
+   "files": [
+    "sounds/holy_water_1.ogg"
+   ],
+   "loop": false
+  },
+  "crucifix": {
+   "files": [
+    "sounds/crucifix_1.ogg"
+   ],
+   "loop": false
+  },
+  "scare": {
+   "files": [
+    "sounds/scare_1.ogg",
+    "sounds/scare_2.ogg",
+    "sounds/scare_3.ogg"
+   ],
+   "loop": false
+  },
+  "ambient_drip": {
+   "files": [
+    "sounds/ambient_drip_1.ogg"
+   ],
+   "loop": true
+  },
+  "ambient_castle": {
+   "files": [
+    "sounds/ambient_castle_1.ogg"
+   ],
+   "loop": true
+  },
+  "fire": {
+   "files": [
+    "sounds/fire.ogg"
+   ],
+   "loop": true,
+   "note": "synthesised"
+  },
+  "stone_slide": {
+   "files": [
+    "sounds/stone_slide.ogg"
+   ],
+   "loop": true,
+   "note": "synthesised"
+  },
+  "vampire_hiss": {
+   "files": [
+    "sounds/vampire_hiss.ogg"
+   ],
+   "loop": false,
+   "note": "synthesised"
+  },
+  "bat_squeak": {
+   "files": [
+    "sounds/bat_squeak.ogg"
+   ],
+   "loop": false,
+   "note": "synthesised"
+  }
+ },
+ "music": {
+  "title": {
+   "file": "music/title.ogg",
+   "loop": false
+  },
+  "castle": {
+   "file": "music/castle.ogg",
+   "loop": true
+  },
+  "crypt": {
+   "file": "music/crypt.ogg",
+   "loop": true
+  },
+  "alternative": {
+   "file": "music/alternative.ogg",
+   "loop": true
+  }
+ },
+ "fonts": {
+  "gothic": {
+   "file": "fonts/UnifrakturMaguntia-Book.ttf",
+   "family": "UnifrakturMaguntia-Book",
+   "use": "room names and titles"
+  },
+  "text": {
+   "file": "fonts/IMFeENrm28P.ttf",
+   "family": "IMFeENrm28P",
+   "use": "story text, HUD, messages"
+  }
+ },
+ "lockColors": {
+  "east_wing": "#c0392b",
+  "west_wing": "#2e6fd8",
+  "ossuary": "#e8e0c8",
+  "north_gate": "#2fa34a",
+  "widows_walk": "#8e44ad",
+  "boudoir": "#e84393",
+  "tapestry": "#e67e22",
+  "crypt": "#1abc9c"
+ }
+}

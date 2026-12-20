@@ -1,0 +1,8 @@
+- item in room b6 is unrecognizable. what is it and is it properly aligned?
+- item in room b5 is unrecognizable. what is it and is it properly aligned?
+- room h5: put flame in the hearth instead of middle of the room
+- enemies cannot be immediately by the door when hero enters the room (insta-death is no-no)
+- room e1: bride and casket should be aligned to tiles, bride should not pass through the casket
+- hero should not be able to walk through the chest. chests should be rendered aligned with the floor tiles. 
+- portcullis d6 d5 remove
+- 
