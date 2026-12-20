@@ -37,7 +37,7 @@ Igra se ne može pokrenuti dvoklikom na `index.html`, jer preglednici stranici o
 - Igra je dio testa lokalnih jezičnih modela za Bug.hr. Svi natjecatelji dobili su istu specifikaciju (`SPEC.md`), isti raspored dvorca (`castle.json`) i isti paket grafike i zvuka (`assets/`).
 - Igra je nastala u dva koraka na stolnom računalu s grafičkom karticom RTX 4080, u agentskom alatu OpenCode:
   1. **Qwen4-35B-A3B** (llama.cpp) napisao je prvu cjelovitu verziju po specifikaciji, 18. i 19. prosinca 2026. (`index.html` od oko 63 KB i 1.560 redaka).
-  2. **Qwen3.8-Flash-Next 177B** (kvantizacija IQ3_XXS, pokrenut u Strati, s vidom) preuzeo je tu verziju i u šest sesija, 19. i 20. prosinca 2026., ispravljao greške i dograđivao je prema popisima s igranja i snimkama zaslona. Konačni `index.html` ima oko 114 KB i 2.400 redaka; otprilike polovica redaka iz Qwen4 verzije u njemu je ostala nepromijenjena.
+  2. **Qwen3.8-Flash-Next 177B** (kvantizacija IQ3_XXS, pokrenut u Strati, s vidom) preuzeo je tu verziju i u šest sesija, 19. i 20. prosinca 2026., ispravljao greške i dograđivao je prema popisima s igranja i snimkama zaslona. Konačni `index.html` ima oko 114 KB i 2.400 redaka; oko 80 % dužih redaka iz Qwen4 verzije ostalo je nepromijenjeno i čine otprilike polovicu konačnog koda.
 - `STATUS.md` i `status2.md` do `status5.md` bilješke su koje je model sam vodio između sesija. `bug list.md`, `bug list.txt` i `Pitanja.md` popisi su grešaka i pitanja s igranja, koje je model zatim ispravljao.
 - Cijela igra je u jednoj datoteci, `index.html`, bez vanjskih biblioteka.
 
