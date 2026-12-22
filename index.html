@@ -411,6 +411,74 @@ const DESIGN = {
   ip:[[6,6]], tp:[[11,0]]}
 };
 
+// ---- Claude fork: room redesign laid over Strata's DESIGN (doors, torches and wall decor untouched).
+// w: interior stone walls [x0,y0,x1,y1], two blocks high and never climbable; gaps in them are
+// passages, and the portcullis bars of a room hang in those passages. Other keys replace Strata's.
+// Portcullis p=[x,y,side,phase,drawSide]: side n = bar spans (x,y)+(x+1,y), side e = (x,y)+(x,y+1).
+// drawSide is the sprite, not the span: portcullis_left (ds "w") lies along x, portcullis_right
+// (ds "n") along y - the opposite of what drawTrap's comment says (checked in-game by Drago)
+const PC_H=(x,y,ph)=>[x,y,"n",ph,"w"], PC_V=(x,y,ph)=>[x,y,"e",ph,"n"];
+const SPK=(x,y,ph)=>[x,y,ph];
+const CLAUDE_ROOMS = {
+// --- portcullis rooms: one wall cuts the room in two, one 2-tile opening in it, one gate in the
+// opening - the only way to the other half (D7 adds a plain wall, so the way there zigzags)
+"E2":{b:[], w:[[1,5,5,5],[8,5,12,5]], tp:[PC_H(6,5,0)]},              // the crypt door lies behind the gate
+"E3":{b:[], w:[[4,1,4,12],[7,1,7,5],[7,8,7,12],[8,5,12,5],[8,8,12,8]],      // T-junction (no west door)
+  tp:[PC_H(5,5,0),PC_V(7,6,1.97),PC_H(5,8,3.93)]},
+"D5":{w:[[1,7,5,7],[8,7,12,7]], tp:[PC_H(6,7,0)]},                    // north gate behind the portcullis
+"D7":{b:[], w:[[1,5,8,5],[11,5,12,5],[3,9,12,9]], tp:[PC_H(9,5,0)]},
+"E8":{w:[[4,1,4,5],[4,8,4,12],[9,1,9,5],[9,8,9,12]], ip:[[7,10]],          // airlock: two gates in
+  tp:[PC_V(4,6,0),PC_V(9,6,2.95)]},                                         // anti-phase, key in between
+// D6, Drago's sketch: four 2-wide corridors from the four doors meet in a 2x2 centre, the corner
+// quarters are walled off, each corridor enters the centre through its own gate, a quarter cycle apart
+"D6":{w:[[4,1,4,5],[7,1,7,5],[1,5,3,5],[8,5,12,5],[4,8,4,12],[7,8,7,12],[1,8,3,8],[8,8,12,8]],
+  tp:[PC_H(5,5,0),PC_V(7,6,1.475),PC_H(5,8,2.95),PC_V(4,6,4.425)],
+  d:[["torch",0,4],["torch",0,9],["torch",4,0],["torch",9,0],["statue",10,2]], ep:[[10,10]]},
+// --- spike rooms: walls turn the floor into a corridor, the spikes rise in travelling waves
+"C3":{w:[[1,8,8,8]],
+  tp:[...[9,10,11,12].map((x,i)=>SPK(x,8,i*0.75)),
+      ...[4,5,6,7].flatMap(x=>[5,6,7].map(y=>SPK(x,y,(7-x)*0.4+(y-5)*0.12))),
+      SPK(10,10,1.5),SPK(11,10,2.0)]},
+"B5":{w:[[3,4,12,4],[1,8,10,8]], ip:[[11,1]],
+  tp:[...[4,5,6,7,8,9,10].flatMap(x=>[5,6,7].map(y=>SPK(x,y,(10-x)*0.33+(y-5)*0.2))),
+      SPK(4,1,0),SPK(4,2,0.3),SPK(4,3,0.6),SPK(7,1,1.5),SPK(7,2,1.8),SPK(7,3,2.1),SPK(9,2,1.0)]},
+"G5":{w:[[4,4,5,4],[8,4,9,4],[4,9,5,9],[8,9,9,9],[4,5,4,5],[4,8,4,8],[9,5,9,5],[9,8,9,8]], ip:[[6,6]],
+  tp:(()=>{ const L=[];
+    // inner ring around the safe centre, phase follows the angle: a wave that circles the key
+    for(let y=5;y<=8;y++) for(let x=5;x<=8;x++) if(!(x>=6&&x<=7&&y>=6&&y<=7))
+      L.push(SPK(x,y,((Math.atan2(y-6.5,x-6.5)+Math.PI)/(2*Math.PI))*3.0));
+    for(const [x,y,ph] of [[6,4,0],[7,4,0.4],[6,9,1.5],[7,9,1.9],[4,6,0.75],[4,7,1.15],[9,6,2.25],[9,7,2.65]]) L.push(SPK(x,y,ph));
+    for(const [x,y] of [[2,2],[3,2],[2,3],[10,2],[11,2],[10,3],[2,10],[2,11],[3,11],[11,10],[10,11],[11,11]]) L.push(SPK(x,y,(x+y)*0.25));
+    return L; })()},
+// --- fire: a flame guards each opening, a stone beside it lets the bold jump past instead
+"D1":{w:[[8,1,8,4],[8,5,9,5],[12,5,12,5]], b:[[4,4,4,4,1],[9,9,9,9,1],[11,5,11,5,1]], ap:[11,2], tp:[[10,5,0]]},
+"F5":{w:[[1,5,2,5],[5,5,6,5],[9,5,9,5],[12,5,12,5]], b:[[4,5,4,5,1],[7,5,7,5,1],[11,5,11,5,1]], ap:[7,2],
+  tp:[[3,5,0],[8,5,1.2],[10,5,2.4]]},
+// --- sliding stones: they shuttle through corridors and across the mouths of vaults
+"H2":{w:[[1,4,10,4],[3,6,12,6]], tp:[[3,5,10,5],[3,9,10,9]]},
+"C4":{w:[[1,8,9,8],[9,9,9,10]], ip:[[2,10]], tp:[[11,9,11,12]]},
+"H4":{w:[[7,2,10,2],[7,3,7,5],[10,3,10,5]], cp:[[8,3]], tp:[[5,6,11,6]]},
+// --- spiked ball: it swings across the only way into the walled yard with the key
+"G6":{w:[[8,8,11,8],[8,11,11,11],[11,9,11,10]], ip:[[10,10]], tp:[[7,10]], ep:[[4,5]]},
+// --- vaults and cover: walls the walking dead must find a way around (ghosts drift through)
+"F3":{w:[[5,5,9,5],[5,9,9,9],[9,6,9,8],[5,8,5,8]], ap:[7,7], ep:[[3,3],[10,10]]},
+"E6":{w:[[5,2,9,2],[9,3,9,6],[6,6,8,6]], ep:[[3,4],[11,9],[7,10]]},
+"H6":{w:[[5,4,9,4],[9,5,9,8],[5,8,8,8]]},
+"B6":{w:[[7,3,7,6]]},
+"B7":{w:[[8,6,8,9]]},
+"A5":{w:[[4,7,6,7]]},
+"F7":{w:[[6,8,6,10],[7,10,9,10]]},
+"B2":{w:[[6,8,6,8],[10,7,10,7],[3,6,3,6]]},
+"G2":{w:[[10,3,10,3],[10,11,10,11],[3,11,3,11]]},
+"B3":{w:[[4,4,4,4],[11,11,11,11]]},
+"D8":{w:[[3,3,3,3],[9,3,9,3],[3,10,3,10],[10,10,10,10]]},
+"B8":{w:[[5,4,5,4],[9,4,9,4],[5,8,5,8],[9,8,9,8]]},
+"C8":{w:[[4,4,4,4],[10,4,10,4],[4,9,4,9],[10,9,10,9]]},
+"H5":{w:[[8,4,8,4],[8,9,8,9]]},
+"F8":{w:[[3,3,3,3],[9,9,9,9]]}
+};
+for(const id in CLAUDE_ROOMS) DESIGN[id]=Object.assign({}, DESIGN[id]||{f:"stone"}, CLAUDE_ROOMS[id]);
+
 // amulet pieces 1..8 (fixed identity per source, used for HUD wedges)
 const AMULET_SOURCES = [
   {room:"D1"},{room:"B2"},{room:"H2"},{room:"F3"},
@@ -460,6 +528,11 @@ function buildRoom(r){
   }
   if(d.b) for(const b of d.b){
     for(let y=b[1];y<=b[3];y++) for(let x=b[0];x<=b[2];x++) r.height[idx(x,y)]=b[4]||1;
+  }
+  // interior walls: drawn two blocks high, solid at every height (supportAt), so no jump clears them
+  r.wall = new Uint8Array(GRID*GRID);
+  if(d.w) for(const w of d.w){
+    for(let y=w[1];y<=w[3];y++) for(let x=w[0];x<=w[2];x++){ r.height[idx(x,y)]=2; r.wall[idx(x,y)]=1; }
   }
   for(const dr of r.doors){
     const t=DOOR_TILE[dr.side];
@@ -527,7 +600,8 @@ function makeEnemy(type,x,y){
   return e;
 }
 function makeTrap(type,p,r){
-  if(type==="fire") return {type, x:p[0], y:p[1], phase:rand(0,3.6), pt:rand(0,3.6), on:false};
+  // p[2] (optional) = fixed phase, so neighbouring flames burn in a readable rhythm
+  if(type==="fire"){ const ph=p[2]!=null?p[2]:rand(0,3.6); return {type, x:p[0], y:p[1], phase:ph, pt:ph, on:false}; }
   // p[2] (optional) = starting phase offset, used to stagger spike rows
   if(type==="spikes") return {type, x:p[0], y:p[1], phase:p[2]!=null?p[2]:rand(0,3.0), pt:p[2]!=null?p[2]:rand(0,3.0), h:0};
   if(type==="sliding_block") return {type, x0:p[0], y0:p[1], x1:p[2], y1:p[3], pos:0, dir:1, pause:0};
@@ -661,6 +735,7 @@ function chestAt(ix,iy){
 }
 function brideAt(ix,iy){ return G.room.id==="E1" && ix===7 && iy===5; }   // the standing bride occupies her tile
 function supportAt(ix,iy){
+  if(G.room.wall && ix>=0 && iy>=0 && ix<GRID && iy<GRID && G.room.wall[idx(ix,iy)]) return 9;
   let h=heightAt(ix,iy);
   if(chestAt(ix,iy)) return 9;                 // a chest is solid: no walking through it
   if(brideAt(ix,iy)) return 9;                 // the bride is solid too: the hero cannot pass through her
@@ -1666,6 +1741,9 @@ function drawEnemy(e){
   let anim=e.anim, alpha=1;
   if(e.dead){ anim = e.type==="ghost" ? "vanish" : "death"; alpha=Math.max(0,1-e.deathT/1.1); }
   if(e.type==="ghost") alpha*=0.82;
+  // a ghost drifting through a wall shows only as a faint shape
+  if(e.type==="ghost" && G.room.wall && G.room.wall[idx(clamp(Math.round(e.x),0,GRID-1),clamp(Math.round(e.y),0,GRID-1))]) alpha*=0.45;
+  if(e.shade!=null) alpha*=e.shade;
   const bob = e.type==="ghost" ? Math.sin(e.t*2.2)*4 : (e.type==="bat" ? Math.sin(e.t*6)*5 : 0);
   drawSheet(e.type, anim, e.dir, e.ft, scrX(e.x,e.y), scrY(e.x,e.y)-e.z*32+bob, alpha);
 }
@@ -1727,8 +1805,8 @@ function drawTrap(t){
     return;
   }
   if(t.type==="portcullis"){
-    // 64x144 grille sprite (112 px grille, spiked bottom): _right runs along the x-diagonal
-    // (upper-left<->lower-right), _left along the y-diagonal (upper-right<->lower-left);
+    // 64x144 grille sprite (112 px grille, spiked bottom): _left lies along x (screen upper-left<->
+    // lower-right), _right along y (upper-right<->lower-left) - corrected in the Claude fork;
     // e/s orientations are the same sprites mirrored about the bar centre. Bottom anchored
     // on the floor line, raised 112*h px when open. ds (draw side) is independent of the
     // tile span side, so a row of bars along x can be drawn rotated 90 deg (user request).
@@ -1824,7 +1902,7 @@ function drawWorld(){
   const add=(d,f)=>list.push({d,f});
   for(let y=1;y<GRID-1;y++)for(let x=1;x<GRID-1;x++){
     const h=r.height[idx(x,y)];
-    if(h>0&&h<9) add(x+y, ()=>drawBlockAt(ctx,x,y,h,"img:block_stone"));
+    if(h>0&&h<9) add(x+y, ()=>drawBlockAt(ctx,x,y,h, r.wall&&r.wall[idx(x,y)] ? "img:block_wall" : "img:block_stone"));
   }
   for(const dr of r.doors){ const t=DOOR_TILE[dr.side];
     if(dr.open&&(dr.side==="n"||dr.side==="w")) add(t[0]+t[1]-0.2, ()=>drawGateFloorTiles(dr.side));
@@ -2129,9 +2207,49 @@ function moveEnemy(e,mx,my,step){
   if(supportAt(Math.round(nx),Math.round(e.y))<=0.05 && !solidNear(nx,e.y,0)) e.x=nx;
   if(supportAt(Math.round(e.x),Math.round(ny))<=0.05 && !solidNear(e.x,ny,0)) e.y=ny;
 }
+// Path field for walking enemies (Claude fork): distance from the hero's tile over the floor that a
+// walker may use, 8 directions without cutting wall corners. Rebuilt every frame (14x14 grid), so a
+// falling portcullis or a shoved table re-routes zombies and vampires at once.
+function enemyFree(x,y){ return x>=1&&y>=1&&x<=GRID-2&&y<=GRID-2 && supportAt(x,y)<=0.05 && !blockAtTile(x,y); }
+function buildFlow(){
+  const h=G.hero, D=G.flow||(G.flow=new Float32Array(GRID*GRID));
+  D.fill(1e9);
+  const sx=clamp(Math.round(h.x),1,GRID-2), sy=clamp(Math.round(h.y),1,GRID-2);
+  D[idx(sx,sy)]=0;
+  const q=[sx,sy];
+  for(let qi=0;qi<q.length;qi+=2){
+    const x=q[qi], y=q[qi+1], d0=D[idx(x,y)];
+    for(const [ox,oy] of DIRV){
+      const nx=x+ox, ny=y+oy;
+      if(!enemyFree(nx,ny)) continue;
+      if(ox&&oy&&(!enemyFree(x+ox,y)||!enemyFree(x,y+oy))) continue;
+      const nd=d0+(ox&&oy?1.414:1);
+      if(nd<D[idx(nx,ny)]-1e-3){ D[idx(nx,ny)]=nd; q.push(nx,ny); }
+    }
+  }
+}
+// unit vector a walker should take towards the hero: straight when close, else down the path field
+function pathDir(e,dx,dy,d){
+  if(d<1.3||!G.flow) return [dx/d,dy/d];
+  const ex=Math.round(e.x), ey=Math.round(e.y), D=G.flow;
+  let best=(ex>=0&&ey>=0&&ex<GRID&&ey<GRID)?D[idx(ex,ey)]:1e9, bx=null, by=null;
+  for(const [ox,oy] of DIRV){
+    const nx=ex+ox, ny=ey+oy;
+    if(!enemyFree(nx,ny)) continue;
+    if(ox&&oy&&(!enemyFree(ex+ox,ey)||!enemyFree(ex,ey+oy))) continue;
+    if(D[idx(nx,ny)]<best){ best=D[idx(nx,ny)]; bx=nx; by=ny; }
+  }
+  if(bx===null) return [dx/d,dy/d];
+  let vx=bx-e.x, vy=by-e.y, vl=Math.hypot(vx,vy)||1;
+  // at a wall corner the straight line to the next tile clips the corner's inset: line up on the
+  // centre of the current tile first, then turn
+  if(solidNear(e.x+vx/vl*0.12, e.y+vy/vl*0.12, 0)){ vx=ex-e.x; vy=ey-e.y; vl=Math.hypot(vx,vy)||1; }
+  return [vx/vl, vy/vl];
+}
 function updateEnemies(dt){
   const r=G.room, h=G.hero;
   const torch=hasItem("torch"), cruc=hasItem("crucifix"), cand=hasItem("candle");
+  if(r.enemies.some(e=>!e.dead&&e.type!=="ghost"&&e.type!=="bat")) buildFlow();
   if(G.entryGrace>0){
     if(Math.hypot(h.x-G.entryPos[0],h.y-G.entryPos[1])>=2.5) G.entryGrace=0;
     else G.entryGrace-=dt;
@@ -2146,7 +2264,12 @@ function updateEnemies(dt){
     if(e.type==="ghost"){
       e.sndT-=dt; if(e.sndT<=0){ e.sndT=rand(4,9); playSfx("ghost_whisper",0.16); }
       if(cand&&d<3.0){ mx=-mx; my=-my; spd=1.2; e.anim="walk"; }
-      else if(d<7.5){ spd=1.05; e.anim="walk"; }
+      else if(d<7.5){
+        // it does not come straight: it circles in on a spiral, each ghost turning its own way
+        if(e.orb===undefined) e.orb=Math.random()<0.5?-1:1;
+        if(d>2.2){ const a=e.orb*0.6, c=Math.cos(a), s=Math.sin(a); const tx=mx*c-my*s; my=mx*s+my*c; mx=tx; }
+        spd=1.05; e.anim="walk";
+      }
       else { spd=0; e.anim="idle"; }
       e.x+=mx*spd*dt; e.y+=my*spd*dt;
       e.x=clamp(e.x,0.6,GRID-1.6); e.y=clamp(e.y,0.6,GRID-1.6);
@@ -2156,7 +2279,11 @@ function updateEnemies(dt){
     } else if(e.type==="zombie"){
       if(torch&&d<1.5){ killEnemy(e); continue; }
       e.sndT-=dt; if(e.sndT<=0){ e.sndT=rand(5,10); playSfx("zombie_moan",0.2); }
-      spd=0.95; e.anim="walk";
+      // a shambling, lurching gait (0.55..1.3 tiles/s) with a lunge when the hero is within reach
+      spd=0.55+0.75*Math.max(0,Math.sin(e.t*2.6+e.x));
+      if(d<2.2) spd*=1.35;
+      e.anim="walk";
+      [mx,my]=pathDir(e,dx,dy,d);
       moveEnemy(e,mx,my,spd*dt);
       e.dir=DIRS[dirIndex(mx,my)];
       if(d<0.6) damageHero();
@@ -2167,17 +2294,38 @@ function updateEnemies(dt){
         e.y+=0.9*dt; e.x+=0.15*dt;
         e.anim="walk";
         e.dir=DIRS[dirIndex(0.15,0.9)];
-        if(e.riseT>1.3) e.state="chase";
+        if(e.riseT>1.3) e.state="stalk";
       } else if(cruc&&d<3.2){
-        mx=-mx; my=-my; spd=base; e.anim="run";
+        mx=-mx; my=-my; spd=base; e.anim="run"; e.state="stalk";
         moveEnemy(e,mx,my,spd*dt);
         e.dir=DIRS[dirIndex(mx,my)];
-      } else if(d<5.0){
-        spd=base; e.anim=d<2.4?"run":"walk";
-        moveEnemy(e,mx,my,spd*dt);
-        e.dir=DIRS[dirIndex(mx,my)];
-        e.sndT-=dt; if(e.sndT<=0){ e.sndT=rand(3,6); playSfx("vampire_hiss",0.2); }
-      } else { spd=0; e.anim="idle"; e.dir=DIRS[dirIndex(mx,my)]; }
+      } else {
+        // "attack from the shadows": it waits half-seen in the dark, stalks closer along the walls,
+        // then lunges in a straight burst and needs a moment to recover
+        if(e.state==="idle"||e.state==="chase") e.state="lurk";
+        e.stT=(e.stT||0)+dt;
+        if(e.state==="lurk"){
+          e.anim="idle"; e.dir=DIRS[dirIndex(mx,my)];
+          if(d<4.8){ e.state="stalk"; e.stT=0; playSfx("vampire_hiss",0.22); }
+        } else if(e.state==="stalk"){
+          [mx,my]=pathDir(e,dx,dy,d);
+          spd=base*0.5; e.anim="walk";
+          moveEnemy(e,mx,my,spd*dt); e.dir=DIRS[dirIndex(mx,my)];
+          if(d<2.4){ e.state="lunge"; e.stT=0; e.lx=dx/d; e.ly=dy/d; playSfx("vampire_hiss",0.3); }
+          else if(d>7.5){ e.state="lurk"; e.stT=0; }
+        } else if(e.state==="lunge"){
+          spd=base*1.3; e.anim="run";
+          moveEnemy(e,e.lx,e.ly,spd*dt); e.dir=DIRS[dirIndex(e.lx,e.ly)];
+          if(e.stT>0.7){ e.state="recover"; e.stT=0; }
+        } else if(e.state==="recover"){
+          [mx,my]=pathDir(e,dx,dy,d);
+          spd=base*0.25; e.anim="walk";
+          moveEnemy(e,mx,my,spd*dt); e.dir=DIRS[dirIndex(mx,my)];
+          if(e.stT>0.8){ e.state="stalk"; e.stT=0; }
+        }
+      }
+      // fades out of the shadow as it moves; stays a dim shape while it lurks
+      e.shade=lerp(e.shade==null?0.35:e.shade, e.state==="lurk"?0.35:1, Math.min(1,dt*3));
       if(d<0.6&&e.state!=="rise"){
         if(cruc){ killEnemy(e); setMsg("The child of night turns to dust!"); continue; }
         damageHero();
@@ -2186,10 +2334,17 @@ function updateEnemies(dt){
       e.bt=(e.bt||0)-dt;
       if(e.bt<=0){ e.bt=rand(0.25,0.6); const a=rand(0,6.283); e.vx=Math.cos(a); e.vy=Math.sin(a); }
       if(d<4){ e.vx+=dx/d*0.7; e.vy+=dy/d*0.7; }
+      // now and then it swoops: a fast dive at the hero's head, then it climbs back up
+      e.diveT=(e.diveT==null?rand(2,5):e.diveT)-dt;
+      if(e.diveT<=0 && !e.dive && d<5){ e.dive=0.9; e.diveT=rand(3.5,6.5); playSfx("bat_squeak",0.22); }
+      let bs=2.3;
+      if(e.dive>0){ e.dive-=dt; e.vx=dx/d; e.vy=dy/d; bs=3.4; if(e.dive<=0) e.dive=0; }
       const vl=Math.hypot(e.vx,e.vy)||1; e.vx/=vl; e.vy/=vl;
-      e.x+=e.vx*2.3*dt; e.y+=e.vy*2.3*dt;
+      e.x+=e.vx*bs*dt; e.y+=e.vy*bs*dt;
       e.x=clamp(e.x,1,GRID-2); e.y=clamp(e.y,1,GRID-2);
-      e.z=1.7+Math.sin(e.t*5)*0.15;
+      const zt=e.dive>0?0.85:1.7;
+      e.bz=lerp(e.bz==null?1.7:e.bz, zt, Math.min(1,dt*4));
+      e.z=e.bz+Math.sin(e.t*5)*0.15;
       e.dir=DIRS[dirIndex(e.vx,e.vy)];
       e.anim="fly";
       e.sndT-=dt; if(e.sndT<=0){ e.sndT=rand(2,5); playSfx("bat_squeak",0.14); }
